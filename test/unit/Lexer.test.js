@@ -160,15 +160,6 @@ describe('Lexer', () => {
       });
     });
 
-    it('fenced code lang', () => {
-      expectTokens({
-        md: '```text\ncode\n```',
-        tokens: [
-          { type: 'code', raw: '```text\ncode\n```', text: 'code', lang: 'text' },
-        ],
-      });
-    });
-
     it('keeps the trailing blank line and stops at the first closing fence', () => {
       const raw = '```js\nconst x = `a`;\n\n```';
       const token = new Lexer().tokenizer.fences(raw + '\nnext');
@@ -185,6 +176,15 @@ describe('Lexer', () => {
       } finally {
         block.fences = original;
       }
+    });
+
+    it('fenced code lang', () => {
+      expectTokens({
+        md: '```text\ncode\n```',
+        tokens: [
+          { type: 'code', raw: '```text\ncode\n```', text: 'code', lang: 'text' },
+        ],
+      });
     });
   });
 
